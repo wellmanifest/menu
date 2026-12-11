@@ -1,0 +1,70 @@
+{
+  "schema": "wellmanifest.menu-policy/v1",
+  "standard": "wellmanifest/menu",
+  "version": "0.1.0",
+  "configSchema": "wellmanifest.menu/v1",
+  "rules": [
+    "MENU-001",
+    "MENU-002",
+    "MENU-003",
+    "MENU-004",
+    "MENU-005",
+    "MENU-006",
+    "MENU-007",
+    "MENU-008",
+    "MENU-009",
+    "MENU-010"
+  ],
+  "orientation": ["horizontal", "vertical"],
+  "labelToggle": {
+    "toggleFirstItem": true,
+    "shortClick": "orientation",
+    "longPress": "labels",
+    "minLongPressMs": 300,
+    "maxLongPressMs": 1500
+  },
+  "icons": {
+    "format": "svg",
+    "registry": "icons/<id>.svg",
+    "viewBox": "0 0 24 24",
+    "color": "currentColor",
+    "forbiddenFormats": ["emoji", "raster"],
+    "missingIcon": "error",
+    "hardcodedColor": "error",
+    "decorative": {
+      "aria-hidden": "true",
+      "focusable": "false"
+    }
+  },
+  "items": {
+    "required": ["id", "path", "labelKey", "icon", "order", "group", "roles"],
+    "unique": ["id"],
+    "labels": "i18n-key",
+    "order": "explicit-integer",
+    "groups": "named"
+  },
+  "access": {
+    "menuIsSecurityBoundary": false,
+    "serverEnforcement": "required",
+    "roleSource": "authenticated-session",
+    "urlRoleIsAuthority": false,
+    "defaultForPrivilegedItems": "fail-closed"
+  },
+  "persistence": {
+    "document": "wellmanifest.menu/v1",
+    "codecs": ["oql", "yaml", "json"],
+    "serverWriteAuthority": ["system", "admin"],
+    "secretsAllowed": false
+  },
+  "reference": {
+    "repository": "oqlos/oqlos",
+    "files": [
+      "frontend/src/config/menu.config.js",
+      "frontend/src/config/menu.icons.jsx",
+      "frontend/src/components/SharedNav.jsx",
+      "frontend/src/styles/global.css"
+    ],
+    "example": "examples/oqlos-menu.json",
+    "icons": "icons/"
+  }
+}
